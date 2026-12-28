@@ -8,11 +8,11 @@
 
 ## Qual versão estou usando?
 
-- **Esta cópia do repositório** funciona em um navegador sem cadastro. As cópias salvas ficam no próprio navegador. A pasta de orçamentos permite pesquisar, abrir e reutilizar os valores.
-- **A demonstração online** também oferece armazenamento em conta. O serviço de login e o banco de dados pertencem a essa instalação. Nenhum dado de conta faz parte deste repositório.
+- **[Versão completa 0.3.0-rc.1](foco-e-margem/EXECUCAO.md)**. A pasta `foco-e-margem/` contém o código da demonstração com login, histórico por conta, banco D1, rascunhos locais, propostas e testes. O guia explica como iniciar o servidor de desenvolvimento com uma conta fictícia e um banco local.
+- **Edição estática na raiz**. Abra `index.html` para usar a calculadora sem servidor de contas. As cópias salvas ficam neste navegador. As orientações abaixo se referem a essa edição.
 - **[GitHub Pages](https://jessicamarinho298-debug.github.io/open-accounting-br/)** acompanha a versão publicada a partir de `main`. Alterações em revisão podem ainda não aparecer lá. Cada endereço tem seu próprio armazenamento local.
 
-## Como usar
+## Como usar a edição estática
 
 Abra `index.html` em um navegador moderno com JavaScript ativado. Mantenha os arquivos da aplicação na mesma pasta. No celular, abra a página que hospeda a ferramenta no navegador. Visualizadores de arquivos podem não executar JavaScript.
 
@@ -76,7 +76,7 @@ Aceita até duas casas decimais. Use `1234,56` ou `1.234,56` para dinheiro. Valo
 
 O aviso de valores iguais ajuda a verificar lançamentos repetidos. Valores iguais podem representar despesas distintas. O cálculo mantém os dois até que você os altere. O rateio é informado por serviço. O modelo não calcula tributos, contratos, descontos progressivos ou regimes fiscais. Os valores do exemplo são fictícios.
 
-## Privacidade
+## Privacidade na edição estática
 
 A aplicação funciona no navegador, sem cadastro próprio, dependências externas ou rastreadores. O código da calculadora não envia formulários a um servidor. A hospedagem pode exigir acesso à página.
 
@@ -84,7 +84,7 @@ A aplicação funciona no navegador, sem cadastro próprio, dependências extern
 - Os dados comerciais informados também ficam nos rascunhos salvos. Tanto o PDF quanto o texto incluem o serviço, as condições preenchidas, a cobertura e os preços de venda. A ferramenta omite os lançamentos internos da equipe, fornecedores, gastos, horas de preparação, edição, diagramação, taxas e margem. Revise seus campos de texto antes de compartilhar.
 - A disponibilidade do armazenamento, da área de transferência e do compartilhamento depende do navegador e do contexto de acesso.
 
-## Para desenvolver
+## Para desenvolver a edição estática
 
 Os arquivos da aplicação ficam na raiz — `index.html`, `estilo.css`, `calculo.js`, `proposta.js`, `rascunhos.js` e `app.js`. Não é preciso instalar pacotes. Para servir localmente com Python 3, execute `python3 -m http.server 8000 --bind 127.0.0.1` na pasta que contém o HTML e abra `http://127.0.0.1:8000/`. A aplicação também funciona sem servidor em navegadores que permitam scripts locais.
 
@@ -110,6 +110,8 @@ Use `F.vazio()` para começar do zero. As entradas em reais, horas e percentuais
 O módulo `proposta.js` exporta `criar(dados)`, que seleciona as informações destinadas ao cliente. Passe o resultado a `pdf(modelo)` para obter os bytes do arquivo ou a `mensagem(modelo)` para obter a mensagem. A função `F.proposta` mantém o texto simples para integrações antigas.
 
 ### Testar e contribuir
+
+Para a aplicação completa, use Node.js 24 e siga o [guia de execução e testes](foco-e-margem/EXECUCAO.md). Os testes que usam banco de dados rodam em memória, com dados fictícios.
 
 Com Node.js 22 ou superior, execute `node --test testes.cjs` na pasta dos testes. A suíte verifica a conta de referência, a precisão em centavos, a validação de entradas, avisos de repetição, a seleção da gráfica, a privacidade da proposta em PDF e texto e a compatibilidade com rascunhos antigos.
 

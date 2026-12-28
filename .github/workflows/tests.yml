@@ -13,3 +13,20 @@ jobs:
         with:
           node-version: '22'
       - run: node --test testes.cjs
+  aplicacao-completa:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: foco-e-margem
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: node --test testes.cjs testes-conta.mjs
+      - run: npm run build
