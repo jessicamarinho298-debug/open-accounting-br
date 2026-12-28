@@ -28,5 +28,6 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
+      - run: npm run lint
       - run: node --test testes.cjs testes-conta.mjs
       - run: npm run build

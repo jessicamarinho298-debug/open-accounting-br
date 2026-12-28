@@ -14,6 +14,13 @@ const eslintConfig = defineConfig([
     "work/**",
   ]),
   {
+    // A suíte e o gerador de propostas usam CommonJS nos testes com Node.js.
+    files: ["testes.cjs", "public/proposta.js"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
+  {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],
     rules: {
       // These files are vendored verbatim from shadcn@4.17.0. Keep the
