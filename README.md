@@ -89,4 +89,8 @@ Primeira versão para avaliação. Inclui cálculo por horas, custos, taxas e ma
 
 ## Licença
 
-A licença MIT é a proposta para o código original. A escolha ainda aguarda confirmação de quem mantém o projeto. Esta versão de avaliação não inclui uma licença de distribuição.
+O código original é disponibilizado sob a [licença MIT](LICENSE). Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para contribuir e [SECURITY.md](SECURITY.md) para relatar vulnerabilidades.
+
+## Estado do desenvolvimento
+
+Este repositório contém a versão inicial 0.1.0. A sincronização das funcionalidades de equipe, álbum e PDF da demonstração mais recente ainda está pendente. Consulte [CHANGELOG.md](CHANGELOG.md). Os testes podem ser executados localmente ou pelo GitHub Actions; a presença da configuração não comprova aprovação dos testes.
