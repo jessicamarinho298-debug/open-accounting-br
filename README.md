@@ -4,15 +4,41 @@
 
 **English** · Foco & Margem is a Brazilian Portuguese pricing calculator for photographers and videographers. It separates labour from earnings, estimates the break-even and target prices in BRL, and prepares a client quote. All calculations run in your browser.
 
+[Testar a calculadora online](https://foco-e-margem-teste.funnypear64.chatgpt.site/) · [Relatar um problema](https://github.com/jessicamarinho298-debug/open-accounting-br/issues) · [Histórico](CHANGELOG.md)
+
+## Qual versão estou usando?
+
+- **Esta cópia do repositório** funciona em um navegador sem cadastro. As cópias salvas ficam no próprio navegador. A pasta de orçamentos permite pesquisar, abrir e reutilizar os valores.
+- **A demonstração online** também oferece armazenamento em conta. O serviço de login e o banco de dados pertencem a essa instalação. Nenhum dado de conta faz parte deste repositório.
+- **[GitHub Pages](https://jessicamarinho298-debug.github.io/open-accounting-br/)** acompanha a versão publicada a partir de `main`. Alterações em revisão podem ainda não aparecer lá. Cada endereço tem seu próprio armazenamento local.
+
 ## Como usar
 
 Abra `index.html` em um navegador moderno com JavaScript ativado. Mantenha os arquivos da aplicação na mesma pasta. No celular, abra a página que hospeda a ferramenta no navegador. Visualizadores de arquivos podem não executar JavaScript.
 
 1. Confira o exemplo de ensaio ou use **Novo orçamento**. No celular, o botão se chama **Novo**. Edite o nome e a entrega pelo lápis.
 2. Informe as horas de preparação, captação e edição. Use `1,5` para uma hora e meia. Registre o valor por hora sem as despesas que serão incluídas à parte.
-3. Some as despesas diretas, como transporte e assistência. Para equipamentos, inclua aluguel ou parcela de uso. Rateie os custos fixos uma vez. Por exemplo, R$ 400 por mês em dez serviços equivalentes representam R$ 40 por serviço.
+3. Some as despesas diretas, como transporte e alimentação. Registre cada cachê em **Pagamentos à equipe**. Se já o incluiu em gastos diretos, retire-o de lá antes de detalhar. Para equipamentos, inclua aluguel ou parcela de uso. Rateie os custos fixos uma vez. Por exemplo, R$ 400 por mês em dez serviços equivalentes representam R$ 40 por serviço.
 4. Informe taxas proporcionais ao preço de venda e margem desejada. Use `0` para itens que não se aplicam. Toque em **Composição do preço** para conferir a conta.
-5. Toque em **Ver proposta** para revisar o texto. **Copiar texto** copia a proposta. Quando disponível, **Compartilhar** abre o menu do dispositivo.
+5. Se houver álbum, escolha **Incluído** ou **À parte** e preencha os custos de produção e impressão. Sem álbum, o preço de referência permanece o mesmo.
+
+### Salvar e consultar
+
+1. Toque em **Salvar** e aguarde a confirmação. Cada salvamento cria uma cópia. Fechar a página sem salvar descarta as últimas alterações.
+2. Volte ao mesmo endereço, aparelho e navegador. Abra **Salvos** no celular ou **Meus orçamentos** no computador. Pesquise por serviço ou cliente.
+3. Use **Abrir** para recuperar a proposta inteira. Use **Reutilizar valores** para começar outra com os mesmos números, sem o nome do cliente, a identificação da equipe ou os textos comerciais. Confira os valores antes de aplicar as novas condições.
+
+Os rascunhos da versão 0.1.0 continuam legíveis. O PDF usa a data em que for gerado.
+
+### Proposta no celular
+
+1. Toque em **Ver proposta** e em **Personalizar proposta**. Para experimentar com dados fictícios, use **Testar proposta completa** no fim da tela ou abra a página com `#proposta-exemplo`.
+2. Confira a cobertura e informe a forma e as condições de pagamento, o prazo e o modo de entrega. Diga quando a contagem do prazo começa. Se quiser, inclua cliente, estúdio, contato, validade e detalhes do álbum.
+3. Toque em **Revisar proposta**. Use **Baixar PDF** ou **Compartilhar PDF**, se disponível. Na aba **WhatsApp**, use **Copiar texto** para enviar uma mensagem por conta própria.
+
+A cobertura usa as horas de captação, arredondadas ao minuto, sem incluir preparação, edição ou diagramação. O texto digitado no campo substitui essa duração. As outras informações opcionais em branco são omitidas. O preço vem do orçamento. O fotógrafo define as condições comerciais. Confira valores de parcelas escritos à mão sempre que mudar o preço ou acrescentar um álbum.
+
+O PDF é gerado no navegador em uma página A4 com texto selecionável. Se o texto for longo demais ou usar caracteres que as fontes do PDF não suportam, como emojis, a interface pede um ajuste. A mensagem continua disponível. A exportação não envia o arquivo a nenhum destinatário.
 
 ### Exemplo para conferir à mão
 
@@ -27,6 +53,14 @@ Abra `index.html` em um navegador moderno com JavaScript ativado. Mantenha os ar
 | Resultado | R$ 800 − R$ 600 − R$ 40 | R$ 160,00 |
 
 Para verificar os 20% de margem, divida R$ 160 por R$ 800. Se a edição passar de três para quatro horas, o trabalho sobe para R$ 420 e o preço sugerido para R$ 880.
+
+### Equipe e álbum
+
+Com o exemplo de R$ 800,00, uma assistência de R$ 150,00 aumenta o custo para R$ 750,00 e o preço do serviço para R$ 1.000,00. Uma hora de diagramação a R$ 60,00 mais R$ 90,00 de impressão acrescentam R$ 150,00 ao custo. Com as mesmas taxas e margem, o pacote passa a R$ 1.200,00.
+
+- **Produção do álbum** soma as horas próprias de diagramação e o custo terceirizado. Registre apenas itens ainda não contabilizados em edição ou equipe.
+- **Impressão do álbum** permite comparar duas cotações. Apenas a gráfica marcada entra no cálculo. Se o fornecedor cobrar um pacote de produção e impressão, informe o custo uma vez.
+- Em **Incluído**, o cliente vê o preço do pacote. Em **À parte**, ele vê o serviço de R$ 1.000,00, o adicional de R$ 200,00 e o total com álbum de R$ 1.200,00. O adicional corresponde à diferença entre os dois preços já arredondados. Em **Sem álbum**, os dados de álbum ficam fora da conta e da proposta.
 
 ### Fórmulas e limites
 
@@ -46,13 +80,13 @@ O aviso de valores iguais ajuda a verificar lançamentos repetidos. Valores igua
 
 A aplicação funciona no navegador, sem cadastro próprio, dependências externas ou rastreadores. O código da calculadora não envia formulários a um servidor. A hospedagem pode exigir acesso à página.
 
-- **Salvar** cria uma cópia no armazenamento local deste navegador. Use o ícone de pasta **Rascunhos** para reabrir ou excluir cópias. Quem usa o mesmo perfil do navegador pode vê-las. Limpar os dados do site pode removê-las.
-- A proposta contém nome do serviço, descrição e preço total. Revise o texto livre antes de compartilhar. Deixe dados pessoais, custos e observações privadas fora desses campos.
+- **Salvar** cria uma cópia no armazenamento local deste navegador. Use a pasta de orçamentos para reabrir ou excluir cópias. Quem usa o mesmo perfil do navegador pode vê-las. Limpar os dados do site ou fechar uma sessão privada pode removê-las.
+- Os dados comerciais informados também ficam nos rascunhos salvos. Tanto o PDF quanto o texto incluem o serviço, as condições preenchidas, a cobertura e os preços de venda. A ferramenta omite os lançamentos internos da equipe, fornecedores, gastos, horas de preparação, edição, diagramação, taxas e margem. Revise seus campos de texto antes de compartilhar.
 - A disponibilidade do armazenamento, da área de transferência e do compartilhamento depende do navegador e do contexto de acesso.
 
 ## Para desenvolver
 
-A distribuição contém `index.html`, `estilo.css`, `calculo.js`, `app.js`, `testes.cjs` e este guia. Na edição para hospedagem, os quatro arquivos da aplicação ficam em `dist/`. Para servir localmente com Python 3, execute `python3 -m http.server 8000 --bind 127.0.0.1` na pasta que contém o HTML e abra `http://127.0.0.1:8000/`. A aplicação também funciona sem servidor em navegadores que permitam scripts locais.
+Os arquivos da aplicação ficam na raiz — `index.html`, `estilo.css`, `calculo.js`, `proposta.js`, `rascunhos.js` e `app.js`. Não é preciso instalar pacotes. Para servir localmente com Python 3, execute `python3 -m http.server 8000 --bind 127.0.0.1` na pasta que contém o HTML e abra `http://127.0.0.1:8000/`. A aplicação também funciona sem servidor em navegadores que permitam scripts locais.
 
 ### Reutilizar o cálculo
 
@@ -73,24 +107,16 @@ if (r.ok) {
 
 Use `F.vazio()` para começar do zero. As entradas em reais, horas e percentuais podem ser números ou textos. Para 5%, informe `5`. As saídas monetárias são centavos inteiros. `r.horas` contém centésimos de hora.
 
+O módulo `proposta.js` exporta `criar(dados)`, que seleciona as informações destinadas ao cliente. Passe o resultado a `pdf(modelo)` para obter os bytes do arquivo ou a `mensagem(modelo)` para obter a mensagem. A função `F.proposta` mantém o texto simples para integrações antigas.
+
 ### Testar e contribuir
 
-Com Node.js 20 ou superior, execute `node --test testes.cjs` na pasta dos testes. A suíte verifica a conta de referência, a precisão em centavos, a validação de entradas, avisos de repetição e os dados incluídos na proposta.
+Com Node.js 22 ou superior, execute `node --test testes.cjs` na pasta dos testes. A suíte verifica a conta de referência, a precisão em centavos, a validação de entradas, avisos de repetição, a seleção da gráfica, a privacidade da proposta em PDF e texto e a compatibilidade com rascunhos antigos.
 
-No celular, verifique também se **Salvar** permite reabrir a cópia após recarregar a página. Confira se a proposta copiada omite custos, horas, taxas e margem. Não envie a proposta de teste.
+Para reproduzir o [teste de equipe e álbum](https://github.com/jessicamarinho298-debug/open-accounting-br/issues/1), siga o exemplo de R$ 800 acima. Confira os valores com um único cachê de R$ 150 e o álbum à parte. Na proposta, informe prazo e pagamento. No celular, verifique também se **Salvar** permite reabrir a cópia após recarregar a página. Confira se a proposta copiada omite custos, horas internas, taxas e margem e apresenta apenas a cobertura combinada. Baixe o PDF e reabra o arquivo salvo. Para testar o compartilhamento, escolha **Salvar em Arquivos** no iPhone. Não envie a proposta a terceiros.
 
 Para relatar problemas, abra uma [issue no GitHub](https://github.com/jessicamarinho298-debug/open-accounting-br/issues). Informe o navegador, passos para reproduzir, valores fictícios, resultado esperado e resultado obtido. Remova dados pessoais de capturas de tela. Para propor uma correção, explique a mudança e inclua um teste reproduzível.
-
-## Registro de mudanças
-
-### 0.1.0 · 27 de dezembro de 2026
-
-Primeira versão para avaliação. Inclui cálculo por horas, custos, taxas e margem, comparação com o equilíbrio, composição do preço, rascunhos locais e proposta em texto.
 
 ## Licença
 
 O código original é disponibilizado sob a [licença MIT](LICENSE). Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para contribuir e [SECURITY.md](SECURITY.md) para relatar vulnerabilidades.
-
-## Estado do desenvolvimento
-
-Este repositório contém a versão inicial 0.1.0. A sincronização das funcionalidades de equipe, álbum e PDF da demonstração mais recente ainda está pendente. Consulte [CHANGELOG.md](CHANGELOG.md). Os testes podem ser executados localmente ou pelo GitHub Actions; a presença da configuração não comprova aprovação dos testes.

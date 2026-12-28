@@ -8,6 +8,8 @@
   <title>Foco &amp; Margem · Open Accounting BR</title>
   <link rel="stylesheet" href="estilo.css">
   <script src="calculo.js" defer></script>
+  <script src="proposta.js" defer></script>
+  <script src="rascunhos.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -45,7 +47,7 @@
       </div>
       <nav aria-label="Ferramentas">
         <button id="ajuda" class="plain" aria-label="Como funciona"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-help"/></svg><span class="wide">Como funciona</span></button>
-        <button id="abrirLista" class="plain" aria-label="Rascunhos"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-folder"/></svg><span class="wide">Rascunhos</span></button>
+        <button id="abrirLista" class="plain" aria-label="Meus orçamentos"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-folder"/></svg><span><span class="wide">Meus orçamentos</span><span class="short">Salvos</span></span></button>
       </nav>
     </div>
   </header>
@@ -119,6 +121,70 @@
           </div>
           </div>
           <p class="note">Inclua só a parte dos custos fixos que cabe a este serviço.</p>
+          <div class="extra">
+            <div class="subhead">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M16 5a3.2 3.2 0 0 1 0 6.2M18 14.5a5 5 0 0 1 4 5"/></svg>
+              <h3>Pagamentos à equipe</h3><strong id="totalEquipe"></strong>
+            </div>
+            <div id="pessoas"></div>
+            <button type="button" class="addperson" id="adicionar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-add"/></svg>Adicionar profissional</button>
+            <p class="note" id="notaEquipe" hidden>Use o cachê total de cada pessoa. Retire esses valores de Gastos diretos se já os incluiu lá.</p>
+          </div>
+          <div class="extra">
+            <div class="subhead">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2.5-10-1v14c3-1.5 7-1 10 1 3-2 7-2.5 10-1V5c-3-1.5-7-1-10 1Zm0 0v14"/></svg>
+              <h3>Álbum</h3><strong id="totalAlbum"></strong>
+            </div>
+            <div class="choices" role="group" aria-label="Cobrança do álbum">
+              <button type="button" data-modo="sem" aria-pressed="true">Sem álbum</button>
+              <button type="button" data-modo="incluso" aria-pressed="false">Incluído</button>
+              <button type="button" data-modo="opcional" aria-pressed="false">À parte</button>
+            </div>
+            <div id="albumAtivo" hidden>
+              <p class="note" id="explainAlbum"></p>
+              <div class="tablist" role="tablist" aria-label="Etapas do álbum">
+                <button type="button" role="tab" aria-selected="true" id="abaProducao" aria-controls="pProducao">Produção do álbum</button>
+                <button type="button" role="tab" aria-selected="false" id="abaImpressao" aria-controls="pImpressao" tabindex="-1">Impressão do álbum</button>
+              </div>
+              <div role="tabpanel" id="pProducao" aria-labelledby="abaProducao">
+                <div class="grid rates">
+                  <div class="field " id="campo-horasAlbum">
+                <label for="horasAlbum">Horas de diagramação</label>
+                <div class="input"><input type="text" id="horasAlbum" inputmode="decimal" autocomplete="off" maxlength="18" aria-describedby="un-horasAlbum err-horasAlbum" required><span id="un-horasAlbum">h</span></div>
+                <span class="error" id="err-horasAlbum" hidden></span>
+              </div>
+                  <div class="field money" id="campo-producao">
+                <label for="producao">Produção terceirizada</label>
+                <div class="input"><input type="text" id="producao" inputmode="decimal" autocomplete="off" maxlength="18" aria-describedby="un-producao err-producao" required><span id="un-producao">R$</span></div>
+                <span class="error" id="err-producao" hidden></span>
+              </div>
+                </div>
+                <p class="note">Use só suas horas extras, pelo valor por hora acima. Se outra pessoa diagramar, lance o pagamento aqui uma única vez.</p>
+              </div>
+              <div role="tabpanel" id="pImpressao" aria-labelledby="abaImpressao" hidden>
+                <p class="note">Informe o custo total da impressão em cada gráfica. Só a opção marcada entra na conta.</p>
+                <div class="grid rates">
+                  <div><div class="field money" id="campo-impressaoA">
+                <label for="impressaoA">Gráfica A</label>
+                <div class="input"><input type="text" id="impressaoA" inputmode="decimal" autocomplete="off" maxlength="18" aria-describedby="un-impressaoA err-impressaoA" required><span id="un-impressaoA">R$</span></div>
+                <span class="error" id="err-impressaoA" hidden></span>
+              </div><label class="radio"><input type="radio" name="grafica" value="A" checked>Usar gráfica A</label></div>
+                  <div><div class="field money" id="campo-impressaoB">
+                <label for="impressaoB">Gráfica B</label>
+                <div class="input"><input type="text" id="impressaoB" inputmode="decimal" autocomplete="off" maxlength="18" aria-describedby="un-impressaoB err-impressaoB" required><span id="un-impressaoB">R$</span></div>
+                <span class="error" id="err-impressaoB" hidden></span>
+              </div><label class="radio"><input type="radio" name="grafica" value="B">Usar gráfica B</label></div>
+                </div>
+                <p class="note" id="comparar"></p>
+              </div>
+              <p class="notice" id="erroAlbum" role="status" hidden></p>
+              <div id="albumConta" class="sums" aria-live="polite">
+                <div><span>Produção</span><b id="preparoValor"></b></div>
+                <div><span id="printLabel">Impressão</span><b id="printValor"></b></div>
+                <div><span>Custo do álbum</span><b id="albumCusto"></b></div>
+              </div>
+            </div>
+          </div>
           <p class="notice" id="duplicado" hidden>Há valores iguais. Confira se lançou a mesma despesa duas vezes.</p>
         </section>
         <section aria-labelledby="percentuais">
@@ -165,9 +231,13 @@
               <path d="M164 18a132 132 0 0 1 94 56M53 239a132 132 0 0 1-33-101" stroke="#b9eeff" stroke-width="3" stroke-linecap="round"/>
             </svg>
           </div>
-          <div class="price-label">Preço sugerido</div>
+          <div class="price-label" id="priceLabel">Preço sugerido</div>
           <div id="preco" aria-live="polite" aria-atomic="true">—</div>
           <div class="floor">Equilíbrio <button class="hint" data-help="margem" aria-label="O que é o preço de equilíbrio"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-info"/></svg></button> <strong id="equilibrio">—</strong></div>
+        </div>
+        <div class="sums compact" id="adicional" hidden>
+          <div><span>Álbum à parte</span><b id="extraPreco"></b></div>
+          <div><span>Total com álbum</span><b id="comAlbum"></b></div>
         </div>
         <p id="falha" role="status" hidden></p>
         <div class="composition" id="composicao">
@@ -191,10 +261,11 @@
     </div>
     <div class="after">
       <button class="plain" id="exemplo"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-reset"/></svg>Restaurar exemplo</button>
+      <button class="plain" id="exemploCompleto">Testar proposta completa</button>
       <span>Open Accounting BR</span>
     </div>
     <div class="quick" id="rapido" hidden>
-      <div><span>Preço sugerido</span><strong id="curto"></strong></div>
+      <div><span id="rotuloCurto">Preço sugerido</span><strong id="curto"></strong></div>
       <button class="btn blue" id="verRapido">Ver proposta</button>
     </div>
   </main>
@@ -211,22 +282,68 @@
   </dialog>
   <dialog id="preview" aria-labelledby="prevLabel">
     <div class="modalhead"><h2 id="prevLabel">Proposta para o cliente</h2><button type="button" class="iconbtn close" aria-label="Fechar" data-close><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
-    <div class="paper">
-      <div class="caption">Proposta de serviço</div>
-      <h3 id="nomeCliente"></h3><p id="descCliente"></p>
-      <div class="value"><span>Valor total</span><strong id="valorCliente"></strong></div>
+    <details id="personalizar">
+      <summary>Personalizar proposta</summary>
+      <p class="note">Preencha o que deseja mostrar ao cliente. Os campos em branco ficam fora da proposta.</p>
+      <label for="com-cobertura">Tempo de cobertura</label>
+      <input data-comercial="cobertura" id="com-cobertura" maxlength="70" aria-describedby="coberturaAutomatica">
+      <p class="note" id="coberturaAutomatica"></p>
+      <label for="com-prazo">Prazo de entrega do material</label>
+      <textarea data-comercial="prazo" id="com-prazo" rows="2" maxlength="140" placeholder="Ex. Até 10 dias úteis após a seleção das fotos."></textarea>
+      <label for="com-entrega">Forma de entrega</label>
+      <textarea data-comercial="entrega" id="com-entrega" rows="2" maxlength="140" placeholder="Ex. Galeria privada com link para download."></textarea>
+      <div id="detalharAlbum">
+        <label for="com-album">Detalhes do álbum</label>
+        <textarea data-comercial="itemAlbum" id="com-album" rows="2" maxlength="160" placeholder="Ex. Álbum 20 × 20 cm, 20 páginas. Informe também o prazo do álbum."></textarea>
+      </div>
+      <label for="com-pagamento">Forma de pagamento</label>
+      <input data-comercial="pagamento" id="com-pagamento" maxlength="90" placeholder="Ex. Pix ou cartão em até 2 vezes">
+      <label for="com-condicoes">Condições de pagamento</label>
+      <textarea data-comercial="condicoes" id="com-condicoes" rows="2" maxlength="180" placeholder="Ex. 50% na reserva e 50% no dia do ensaio."></textarea>
+      <label for="com-validade">Validade da proposta</label>
+      <input data-comercial="validade" id="com-validade" maxlength="65" placeholder="Ex. 7 dias a partir da emissão">
+      <h3>Identificação</h3>
+      <label for="com-marca">Seu nome ou estúdio</label>
+      <input data-comercial="marca" id="com-marca" maxlength="48" autocomplete="off" placeholder="Nome profissional">
+      <label for="com-cliente">Nome do cliente</label>
+      <input data-comercial="cliente" id="com-cliente" maxlength="55" autocomplete="off" placeholder="Primeiro nome">
+      <label for="com-contato">Seu contato</label>
+      <input data-comercial="contato" id="com-contato" maxlength="85" autocomplete="off" placeholder="Telefone, e-mail ou perfil profissional">
+      <p class="note">Use apenas informações que o cliente pode ver. Para guardar uma cópia neste navegador, feche a proposta e toque em Salvar.</p>
+      <button class="btn blue" id="revisarProposta">Revisar proposta</button>
+    </details>
+    <div id="revisao">
+      <p class="note" id="pendencias"></p>
+      <div class="choices" role="group" aria-label="Formato da proposta">
+        <button id="formatoPdf" aria-pressed="true" aria-controls="painelPdf">PDF</button>
+        <button id="formatoTexto" aria-pressed="false" aria-controls="painelTexto">WhatsApp</button>
+      </div>
+      <div id="painelPdf">
+        <div class="folha" id="folha"><svg id="previaPdf" viewBox="0 0 595 842" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <p class="notice" role="alert" id="erroPdf" hidden></p>
+        <div class="buttons">
+          <button class="btn blue" id="baixarPdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-file"/></svg>Baixar PDF</button>
+          <button class="btn" id="enviarPdf" hidden><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-share"/></svg>Compartilhar PDF</button>
+        </div>
+      </div>
+      <div id="painelTexto" hidden>
+        <div id="msg" class="paper" dir="auto"></div>
+        <div class="buttons">
+          <button class="btn blue" id="copiar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg>Copiar texto</button>
+          <button class="btn" id="compartilhar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-share"/></svg>Compartilhar</button>
+        </div>
+        <textarea aria-label="Texto para copiar" id="manual" rows="7" readonly hidden></textarea>
+      </div>
+      <p class="note" id="feedback" role="status"></p>
     </div>
-    <p class="note">Somente o texto acima será copiado ou compartilhado.</p>
-    <div class="buttons">
-      <button class="btn" id="copiar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg>Copiar texto</button>
-      <button class="btn blue" id="compartilhar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-share"/></svg>Compartilhar</button>
-    </div>
-    <textarea aria-label="Texto para copiar" id="manual" rows="7" readonly hidden></textarea>
-    <p class="note" id="feedback" role="status"></p>
   </dialog>
   <dialog id="lista" aria-labelledby="listaLabel">
-    <div class="modalhead"><h2 id="listaLabel">Rascunhos</h2><button type="button" class="iconbtn close" aria-label="Fechar" data-close><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+    <div class="modalhead"><h2 id="listaLabel">Meus orçamentos</h2><button type="button" class="iconbtn close" aria-label="Fechar" data-close><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
     <p class="note">Salvos só neste navegador. Limpar os dados do site também remove os rascunhos.</p>
+    <div id="barraBusca" hidden>
+      <input id="busca" type="search" autocomplete="off" aria-label="Buscar por serviço ou cliente" placeholder="Buscar serviço ou cliente">
+    </div>
+    <p id="estadoLista" role="status" class="note"></p>
     <div id="registros"></div>
   </dialog>
   <dialog id="confirmar" aria-labelledby="confLabel">
@@ -244,8 +361,14 @@
       </section>
       <section id="g-custos">
         <h3>Como separar os custos</h3>
-        <p><b>Gastos diretos</b> incluem transporte, assistente e alimentação do trabalho. Em <b>Equipamentos</b>, use o aluguel ou a parcela de uso do equipamento próprio.</p>
+        <p><b>Gastos diretos</b> incluem transporte e alimentação do trabalho. Em <b>Pagamentos à equipe</b>, informe o cachê de cada profissional. Se já tiver lançado o pagamento em gastos diretos, subtraia-o antes de detalhar. Em <b>Equipamentos</b>, use o aluguel ou a parcela de uso do equipamento próprio.</p>
         <p>Em <b>Custos fixos</b>, rateie gastos comuns. Por exemplo, R$ 400 por mês divididos por 10 serviços iguais dão R$ 40 por serviço. Registre cada custo uma única vez.</p>
+      </section>
+      <section>
+        <h3>Como cobrar o álbum</h3>
+        <p><b>Sem álbum</b> mantém o orçamento original. Em <b>Incluído</b>, o álbum entra no pacote. Em <b>À parte</b>, a proposta mostra o serviço, o valor adicional e o total se o cliente escolher o álbum.</p>
+        <p>Em <b>Produção</b>, informe apenas as horas de diagramação que ainda não contou em edição e os custos externos que ainda não lançou em equipe. Em <b>Impressão</b>, compare duas cotações e escolha uma. Se uma gráfica já cobrou as duas etapas juntas, registre o pacote uma única vez.</p>
+        <p>O preço adicional usa as mesmas taxas e margem do serviço. Ele é a diferença entre o total com álbum e o preço do serviço. As despesas internas ficam fora da proposta.</p>
       </section>
       <section id="g-margem">
         <h3>Preço e margem</h3>
@@ -255,7 +378,16 @@
         <p>Com 6 horas a R$ 60 mais R$ 240 em despesas, o custo é R$ 600. Na venda de R$ 800, as taxas ficam em R$ 40 e o resultado em R$ 160.</p>
         <p>Arredondamos o preço para cima até o centavo. Os percentuais são fictícios e não constituem orientação fiscal.</p>
       </section>
-      <section><h3>Privacidade</h3><p>Use <b>Salvar</b> para guardar uma cópia neste navegador. Quem usa o mesmo navegador pode vê-la. Em <b>Ver proposta</b>, confira o nome, a descrição e o preço antes de compartilhar.</p></section>
+      <section>
+        <h3>Proposta para o cliente</h3>
+        <p>Em <b>Ver proposta</b>, toque em <b>Personalizar proposta</b>. A cobertura usa somente as horas de captação, a menos que você escreva uma duração. Informe como o cliente vai pagar e quando ele receberá o material. Inclua o evento que inicia a contagem do prazo, como a seleção das fotos.</p>
+        <p>Toque em <b>Revisar proposta</b> e confira os valores. Se alterar o preço, revise também parcelas escritas à mão. Use <b>Baixar PDF</b> ou escolha <b>WhatsApp</b> para copiar o texto. O PDF é criado aqui, no próprio navegador.</p>
+      </section>
+      <section><h3>Como recuperar um orçamento?</h3>
+        <p>Toque em <b>Salvar</b> antes de fechar a página. No mesmo navegador, volte a este endereço e abra a pasta <b>Salvos</b> no celular ou <b>Meus orçamentos</b> no computador. Busque pelo serviço ou pelo cliente.</p>
+        <p><b>Abrir</b> recupera o orçamento completo. <b>Reutilizar valores</b> inicia outro com as mesmas horas, custos e percentuais, sem dados do cliente ou identificação da equipe. Cada vez que você salva, o original fica preservado.</p>
+      </section>
+      <section><h3>Privacidade</h3><p>Use <b>Salvar</b> para guardar uma cópia neste navegador. Quem usa o mesmo navegador pode vê-la. Essa cópia inclui os dados do cliente e os termos preenchidos. Deixe observações internas fora da descrição e dos campos da proposta.</p></section>
     </div>
   </dialog>
   <div id="aviso" role="status" hidden></div>
